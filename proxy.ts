@@ -2,7 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSetupIssues } from "./scripts/setup-config.cjs";
 
 export function proxy(request: NextRequest) {
-  if (request.nextUrl.pathname === "/setup" || !getSetupIssues().length) return NextResponse.next();
+  const issues = getSetupIssues();
+  if (request.nextUrl.pathname === "/setup" || !issues.length) return NextResponse.next();
+  if (request.nextUrl.pathname === "/" && issues.every((issue) => issue.key === "database")) return NextResponse.next();
   if (request.nextUrl.pathname.startsWith("/api/")) return NextResponse.json({ code: "SETUP_REQUIRED", message: "Store setup is incomplete. Open /setup and follow the instructions." }, { status: 503 });
   return NextResponse.redirect(new URL("/setup", request.url));
 }

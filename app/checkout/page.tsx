@@ -71,6 +71,7 @@ const cardVariants: Variants = {
 export default function CheckoutPage() {
   const { data: session, status } = useSession();
   const isAuthed = status === "authenticated" && !!session;
+  const easyPaisaConfigured = Boolean(storeConfig.paymentNumber.trim() && storeConfig.paymentTitle.trim());
 
   const router = useRouter();
 
@@ -455,6 +456,7 @@ export default function CheckoutPage() {
                   </p>
                 </button>
 
+                {easyPaisaConfigured && (
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("EASYPAISA")}
@@ -465,16 +467,17 @@ export default function CheckoutPage() {
                   }`}
                 >
                   <span className="text-xs font-semibold uppercase text-slate-700">
-                    EasyPaisa (prepaid) {storeConfig.paymentNumber}
+                    EasyPaisa (prepaid)
                   </span>
                   <p className="mt-1 text-[11px] text-slate-600">
                     Send payment via EasyPaisa and upload screenshot for verification.
                   </p>
                 </button>
+                )}
               </div>
 
               <AnimatePresence mode="wait">
-                {paymentMethod === "EASYPAISA" && (
+                {paymentMethod === "EASYPAISA" && easyPaisaConfigured && (
                   <motion.div
                     key="easypaisa"
                     initial={{ opacity: 0, y: 10, scale: 0.99 }}
@@ -594,7 +597,7 @@ export default function CheckoutPage() {
             {hasStockIssues && <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800"><p className="font-semibold">Some items cannot be ordered.</p><ul className="mt-2 list-inside list-disc space-y-2">{cartItems.filter(item => getStockIssue(item.product.stock, item.quantity)).map(item => <li key={item.id}>{item.product.title}: {getStockIssue(item.product.stock, item.quantity)}</li>)}</ul><a href="/cart" className="mt-3 inline-flex min-h-11 items-center font-semibold underline">Return to cart to remove or update these items</a></div>}
             {!cartLoading && cartItems.length === 0 && (
               <p className="mt-3 text-[11px] text-slate-600 sm:text-xs">
-                Your cart is empty. Add some bags then come back here to checkout.
+                Your cart is empty. Add some products, then come back here to checkout.
               </p>
             )}
 

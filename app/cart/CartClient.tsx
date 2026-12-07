@@ -170,7 +170,7 @@ export default function CartClient() {
                   Your cart
                 </h1>
                 <p className="text-xs text-slate-600 sm:text-sm">
-                  Review your bags before checkout. COD & EasyPaisa available in Pakistan.
+                  Review your items before checkout. Cash on Delivery is available across Pakistan.
                 </p>
               </div>
             </div>
@@ -198,7 +198,7 @@ export default function CartClient() {
                   Your cart is empty
                 </p>
                 <p className="max-w-sm text-xs text-slate-600 sm:text-sm">
-                  Explore the collection and add your favorite bags to cart.
+                  Explore the collection and add your favourite products to your bag.
                 </p>
               </div>
 
@@ -207,7 +207,7 @@ export default function CartClient() {
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-slate-900 to-slate-700 px-6 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:from-slate-800 hover:to-slate-600 hover:shadow-md active:scale-[0.98] sm:text-sm"
               >
                 <HiOutlineShoppingBag className="h-4 w-4" />
-                <span>Shop bags</span>
+                <span>Shop skincare</span>
               </Link>
             </div>
           ) : (
@@ -261,7 +261,7 @@ export default function CartClient() {
                     </Link>}
 
                     <p className="mt-2 text-[11px] text-slate-500">
-                      Choose COD or EasyPaisa on the next step.
+                      Available payment options appear at checkout.
                     </p>
                   </div>
                 </div>

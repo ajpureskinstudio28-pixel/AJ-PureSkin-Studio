@@ -64,7 +64,7 @@ export default async function OrdersPage() {
                 href="/products"
                 className="text-xs sm:text-sm font-semibold text-emerald-800 hover:underline"
               >
-                Browse more bags
+                Browse skincare
               </Link>
             </div>
 
@@ -132,7 +132,7 @@ export default async function OrdersPage() {
                   My orders
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-600">
-                  Track your bag orders and leave a review after delivery.
+                  Track your orders and leave a review after delivery.
                 </p>
               </div>
             </div>
@@ -141,7 +141,7 @@ export default async function OrdersPage() {
               href="/products"
               className="text-xs sm:text-sm font-semibold text-emerald-800 hover:underline"
             >
-              Browse more bags
+              Browse skincare
             </Link>
           </div>
 

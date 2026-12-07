@@ -172,11 +172,10 @@ export default async function ProductsPage() {
             </span>
             <div>
               <h1 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
-                All bags
+                Skincare & self-care
               </h1>
               <p className="text-xs text-slate-600 sm:text-sm">
-                Explore Ecommerce Store — premium everyday styles, trusted delivery,
-                and easy checkout.
+                Explore the AJ Pureskin Studio collection and find your everyday favourites.
               </p>
             </div>
           </div>
@@ -187,7 +186,7 @@ export default async function ProductsPage() {
               <span className="font-semibold text-emerald-700">
                 {plainProducts.length}
               </span>{" "}
-              bags
+              products
             </p>
           )}
         </div>

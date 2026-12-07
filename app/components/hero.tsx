@@ -1,49 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaBoxOpen, FaMoneyBillWave, FaUndoAlt } from "react-icons/fa";
+import { FaBoxOpen, FaTruck, FaRegHeart } from "react-icons/fa";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
+import { storeConfig } from "@/lib/store-config";
 
 const benefits = [
-  { title: "Cash on Delivery", description: "Pay at your doorstep. Simple and trusted for first-time buyers.", icon: FaMoneyBillWave },
-  { title: "EasyPaisa", description: "Upload your payment screenshot at checkout for verification.", icon: FaMoneyBillWave },
-  { title: "Returns support", description: "Straightforward communication for exchanges and returns.", icon: FaUndoAlt },
+  { title: "Thoughtful essentials", description: "A considered edit for everyday skincare and self-care.", icon: FaRegHeart },
+  { title: "Simple checkout", description: "Clear product details and an easy path to order.", icon: FaBoxOpen },
+  { title: "Careful delivery", description: "Cash on Delivery is available across Pakistan.", icon: FaTruck },
 ];
 
 export function Hero() {
   return (
-    <section className="store-hero overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-emerald-50/70 sm:rounded-3xl">
-      <div className="store-hero-grid grid items-center gap-7 p-5 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:p-12">
+    <section className="store-hero overflow-hidden rounded-[2rem] border border-[#eadbd2] bg-[#f8f0e9]">
+      <div className="store-hero-grid grid items-center gap-7 p-5 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] lg:p-12">
         <div className="store-hero-copy min-w-0 text-center lg:text-left">
-          <p className="store-hero-badge inline-flex max-w-full items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold leading-relaxed text-slate-600">
-            <HiOutlineShoppingBag className="h-4 w-4 shrink-0 text-emerald-700" />
-            <span>COD & EasyPaisa · Across Pakistan</span>
+          <p className="store-hero-badge inline-flex max-w-full items-center gap-2 rounded-full border border-[#e8d5ca] bg-white/80 px-4 py-2 text-xs font-semibold leading-relaxed text-[#705b53]">
+            <HiOutlineShoppingBag className="h-4 w-4 shrink-0 text-[#9b5f50]" />
+            <span>Skincare · Self-care · {storeConfig.name}</span>
           </p>
-          <h1 className="store-hero-title mx-auto mt-5 max-w-2xl text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl xl:text-6xl">
-            Premium bags that match your <span className="text-emerald-700">daily style.</span>
+          <h1 className="store-hero-title mx-auto mt-5 max-w-2xl font-serif text-4xl leading-[1.08] tracking-tight text-[#3e302d] sm:text-5xl lg:mx-0 lg:text-6xl">
+            Make room for a <span className="text-[#a76655]">softer ritual.</span>
           </h1>
-          <p className="store-hero-description mx-auto mt-5 max-w-lg text-sm leading-7 text-slate-600 sm:text-base lg:mx-0">
-            <span className="store-hero-description-full">Ecommerce Store brings clean designs, trusted delivery, and simple checkout.
-            Shop confidently with Cash on Delivery or EasyPaisa upload verification.</span>
-            <span className="store-hero-description-compact">Clean designs, trusted delivery, and easy checkout across Pakistan.</span>
+          <p className="store-hero-description mx-auto mt-5 max-w-lg text-sm leading-7 text-[#6f5c55] sm:text-base lg:mx-0">
+            A thoughtful space for skincare and everyday self-care. Explore the collection, find your favourites, and make your routine your own.
           </p>
           <div className="store-hero-actions mt-6 flex flex-col justify-center gap-3 min-[400px]:flex-row lg:justify-start">
-            <Link href="/products" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
-              <FaBoxOpen className="h-4 w-4 shrink-0" /> Start shopping
+            <Link href="/products" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#70483e] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#56382f]">
+              <FaBoxOpen className="h-4 w-4 shrink-0" /> Explore the collection
             </Link>
-            <a href="#how-it-works" className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50">How it works</a>
+            <Link href="/about" className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#d9c2b6] bg-white/80 px-6 py-3 text-sm font-semibold text-[#513b35] transition hover:bg-white">
+              Our studio
+            </Link>
           </div>
         </div>
-        <div className="store-hero-image mx-auto w-full max-w-[280px] sm:max-w-sm lg:max-w-md">
-          <div className="store-hero-image-frame relative aspect-[4/3] overflow-hidden rounded-2xl border border-white bg-white/70 shadow-sm sm:aspect-square sm:rounded-3xl">
-            <Image src="/hero-bag.png" alt="Handbag styled with an everyday outfit" fill priority sizes="(min-width: 1024px) 40vw, (min-width: 600px) and (max-height: 600px) and (orientation: landscape) 32vw, (min-width: 640px) 384px, 280px" className="object-contain p-4 sm:p-6" />
+        <div className="store-hero-image mx-auto w-full max-w-[340px] sm:max-w-md lg:max-w-lg">
+          <div className="store-hero-image-frame relative aspect-square overflow-hidden rounded-[1.75rem] border border-white/80 bg-[#f1e4da] shadow-[0_24px_70px_rgba(101,67,53,.14)]">
+            <Image src="/hero-skincare.svg" alt="Illustration of skincare containers and botanical leaves" fill priority sizes="(min-width: 1024px) 42vw, 90vw" className="object-cover" />
           </div>
         </div>
       </div>
-      <div className="store-hero-benefits grid gap-4 border-t border-slate-200/80 bg-white/70 p-5 sm:grid-cols-3 sm:p-6 lg:px-12">
+      <div className="store-hero-benefits grid gap-4 border-t border-[#eadbd2] bg-[#fffaf6]/80 p-5 sm:grid-cols-3 sm:p-6 lg:px-12">
         {benefits.map(({ title, description, icon: Icon }) => (
           <div key={title} className="flex min-w-0 items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><Icon className="h-4 w-4" /></span>
-            <div><h2 className="text-sm font-semibold text-slate-900">{title}</h2><p className="mt-1 text-xs leading-5 text-slate-600">{description}</p></div>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f2e4dc] text-[#9b5f50]"><Icon className="h-4 w-4" /></span>
+            <div><h2 className="text-sm font-semibold text-[#493732]">{title}</h2><p className="mt-1 text-xs leading-5 text-[#76635c]">{description}</p></div>
           </div>
         ))}
       </div>

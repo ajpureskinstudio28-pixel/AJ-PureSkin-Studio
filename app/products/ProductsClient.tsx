@@ -87,7 +87,7 @@ export function ProductsClient({
         >
           <ProductsGrid
             products={filtered}
-            title="All Bags"
+            title="Shop all products"
             showCategories={false}
           />
         </motion.div>

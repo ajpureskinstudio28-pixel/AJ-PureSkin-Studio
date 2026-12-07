@@ -181,6 +181,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { storeConfig } from "@/lib/store-config";
 
 type IncomingItem = {
   productId: string;
@@ -206,6 +207,10 @@ export async function POST(req: Request) {
 
     if (!paymentMethod || !["COD", "EASYPAISA"].includes(paymentMethod)) {
       return NextResponse.json({ message: "Invalid payment method" }, { status: 400 });
+    }
+
+    if (paymentMethod === "EASYPAISA" && !(storeConfig.paymentNumber.trim() && storeConfig.paymentTitle.trim())) {
+      return NextResponse.json({ message: "Prepaid payment is not configured yet" }, { status: 400 });
     }
 
     if (paymentMethod === "EASYPAISA" && !receiptUrl) {

@@ -1,11 +1,10 @@
-// Modified for the independent student store template.
 // app/policies/page.tsx
 import type { Metadata } from "next";
+import { storeConfig } from "@/lib/store-config";
 
 export const metadata: Metadata = {
-  title: "Return & Exchange Policy | Ecommerce Store",
-  description:
-    "Read Ecommerce Store return, exchange, refund, shipping, and inspection policy before placing your order.",
+  title: "Delivery & Returns",
+  description: "Delivery, return, and exchange information for " + storeConfig.name + ".",
 };
 
 import PolicyPageClient from "./policy-client";

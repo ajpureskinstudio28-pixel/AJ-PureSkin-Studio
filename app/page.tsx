@@ -8,10 +8,25 @@ import Link from "next/link";
 import { FaSearch, FaBoxOpen, FaTruck } from "react-icons/fa";
 import { MdOutlinePayment } from "react-icons/md";
 import { HiSparkles } from "react-icons/hi2";
+import { getSetupIssues } from "@/scripts/setup-config.cjs";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+  if (getSetupIssues().length) {
+    return (
+      <main className="space-y-8">
+        <Hero />
+        <section className="rounded-[2rem] border border-[#eadbd2] bg-[#fffaf6] p-6 shadow-sm sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#a76655]">Welcome to the studio</p>
+          <h2 className="mt-3 max-w-2xl font-serif text-3xl leading-tight text-[#40332f] sm:text-4xl">Your skincare edit is taking shape.</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#76635c]">The storefront design is ready. The product collection and checkout will appear after the store database is connected and your products are added.</p>
+          <Link href="/setup" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#70483e] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#56382f]">Finish store setup</Link>
+        </section>
+      </main>
+    );
+  }
+
   const [featured, latest] = await Promise.all([
     prisma.product.findMany({
       where: { isFeatured: true },
@@ -54,15 +69,14 @@ export default async function HomePage() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-xs font-semibold uppercase text-emerald-700">
-              How Ecommerce Store works
+              A calm, simple way to shop
             </p>
             <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-              Simple 3-step shopping experience
+              From discovery to delivery
             </h2>
           </div>
           <p className="max-w-sm text-xs sm:text-sm text-slate-500">
-            We keep the process clean and transparent so you always know what&apos;s
-            happening with your order.
+            Clear product details, an easy checkout, and order updates from the studio.
           </p>
         </div>
 
@@ -75,16 +89,15 @@ export default async function HomePage() {
               </div>
               <div>
                 <p className="text-[11px] font-semibold uppercase text-emerald-700">
-                  1 · Product selection
+                  1 · Explore the collection
                 </p>
                 <h3 className="text-sm font-semibold text-slate-900">
-                  We hunt useful products
+                  Find your everyday favourites
                 </h3>
               </div>
             </div>
             <p className="text-xs sm:text-sm text-slate-600">
-              Our team picks small, practical items with good quality and price.
-              Only selected products are listed - not random bulk catalog spam.
+              Browse skincare and self-care products, with the details you need to choose what suits your routine.
             </p>
           </div>
 
@@ -99,14 +112,12 @@ export default async function HomePage() {
                   2 · Order & payment
                 </p>
                 <h3 className="text-sm font-semibold text-slate-900">
-                  COD or EasyPaisa
+                  Choose how to pay
                 </h3>
               </div>
             </div>
             <p className="text-xs sm:text-sm text-slate-600">
-              Add items to cart, share your full address, and choose Cash on
-              Delivery or EasyPaisa. For EasyPaisa, you upload the payment
-              screenshot and we verify it on our side.
+              Add your favourites to the bag, share your delivery details, and choose from the payment options shown at checkout.
             </p>
           </div>
 
@@ -121,14 +132,12 @@ export default async function HomePage() {
                   3 · Delivery & support
                 </p>
                 <h3 className="text-sm font-semibold text-slate-900">
-                  Packed & shipped with care
+                  Here when you need us
                 </h3>
               </div>
             </div>
             <p className="text-xs sm:text-sm text-slate-600">
-              We prepare your parcel, hand it over to the courier, and stay
-              available for any return or exchange discussion. Real people,
-              straightforward communication.
+              Need help with a product or order? Reach the studio through the contact page.
             </p>
           </div>
         </div>
@@ -136,7 +145,7 @@ export default async function HomePage() {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/60 pt-3">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
             <MdOutlinePayment className="h-4 w-4 text-emerald-700" />
-            <span>COD & EasyPaisa available for orders in Pakistan.</span>
+            <span>Cash on Delivery available across Pakistan.</span>
           </div>
 
           <Link
@@ -176,11 +185,7 @@ export default async function HomePage() {
 
         {featuredPlain.length === 0 ? (
           <p className="text-sm text-slate-500">
-            No featured products yet. Once you mark products as{" "}
-            <code className="rounded bg-slate-100 px-1 text-[11px]">
-              isFeatured
-            </code>{" "}
-            in the admin panel, they will automatically appear here.
+              Our first featured products will appear here soon.
           </p>
         ) : (
           <ProductsGrid
@@ -212,8 +217,7 @@ export default async function HomePage() {
 
         {latestPlain.length === 0 ? (
           <p className="text-sm text-slate-500">
-            No products found yet. Add products from the admin dashboard to show
-            them on the homepage.
+                New arrivals will appear here as the collection grows.
           </p>
         ) : (
           <ProductsGrid

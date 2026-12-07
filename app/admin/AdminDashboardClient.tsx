@@ -48,7 +48,7 @@ export function AdminDashboardClient({ email }: Props) {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur">
                 <HiOutlineSparkles className="h-4 w-4" />
-                <span>Ecommerce Store · Admin</span>
+                <span>AJ Pureskin Studio · Admin</span>
               </div>
 
               <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
@@ -82,7 +82,7 @@ export function AdminDashboardClient({ email }: Props) {
               href="/admin/products/new"
               title="Add new product"
               subtitle="Create a new product with images & tags."
-              desc="Use this to list a new product on Ecommerce Store."
+              desc="Use this to list a new product on AJ Pureskin Studio."
               icon={<FaPlusCircle className="h-4 w-4" />}
               badge="Create"
               accent="emerald"

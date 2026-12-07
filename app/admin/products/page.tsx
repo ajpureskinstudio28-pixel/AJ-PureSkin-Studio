@@ -67,7 +67,7 @@ export default async function AdminProductsPage() {
                 Products
               </h1>
               <p className="text-xs text-slate-600 sm:text-sm">
-                Manage Ecommerce Store — images, stock, pricing, tags, and featured items.
+                Manage AJ Pureskin Studio products, images, stock, pricing, and featured items.
               </p>
             </div>
           </div>

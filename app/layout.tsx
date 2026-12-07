@@ -4,51 +4,39 @@ import "./globals.css";
 import { AuthProvider } from "../app/components/auth-provider";
 import { Navbar } from "../app/components/navbar";
 import { Footer } from "../app/components/footer";
+import { storeConfig } from "@/lib/store-config";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
-    default: "Ecommerce Store",
-    template: "%s • Ecommerce Store",
+    default: storeConfig.name,
+    template: "%s | AJ Pureskin Studio",
   },
-  description: "Ecommerce Store — premium essentials, simple shopping.",
-  applicationName: "Ecommerce Store",
+  description: "Thoughtful skincare and everyday self-care from AJ Pureskin Studio.",
+  applicationName: storeConfig.name,
   keywords: [
-    "Ecommerce Store",
-    "Ecommerce Store",
-    "Bags",
-    "Backpacks",
-    "Wallets",
-    "Ecommerce",
+    "AJ Pureskin Studio",
+    "Skincare",
+    "Self-care",
+    "Beauty",
     "Pakistan",
-    "Online Store",
   ],
-  metadataBase: siteUrl(process.env.NEXT_PUBLIC_SITE_URL), // change to your real domain later
+  metadataBase: siteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png", // optional (add in /public if you want)
+    icon: "/store-logo.svg",
+    shortcut: "/store-logo.svg",
   },
   openGraph: {
-    title: "Ecommerce Store",
-    description: "Ecommerce Store — premium essentials, simple shopping.",
+    title: storeConfig.name,
+    description: "Thoughtful skincare and everyday self-care.",
     type: "website",
-    siteName: "Ecommerce Store",
-    images: [
-      {
-        url: "/og.png", // optional (add in /public if you want)
-        width: 1200,
-        height: 630,
-        alt: "Ecommerce Store",
-      },
-    ],
+    siteName: storeConfig.name,
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Ecommerce Store",
-    description: "Ecommerce Store — premium essentials, simple shopping.",
-    images: ["/og.png"], // optional
+    card: "summary",
+    title: storeConfig.name,
+    description: "Thoughtful skincare and everyday self-care.",
   },
 };
 
@@ -57,12 +45,13 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  if (getSetupIssues().length) {
-    return <html lang="en"><body className="min-h-dvh bg-slate-50 antialiased">{children}</body></html>;
+  const setupIssues = getSetupIssues();
+  if (setupIssues.some((issue) => issue.key !== "database")) {
+    return <html lang="en"><body className="min-h-dvh bg-[#fbf7f3] antialiased">{children}</body></html>;
   }
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col bg-gradient-to-b from-slate-50 via-white to-slate-100 text-slate-900 antialiased">
+      <body className="flex min-h-dvh flex-col bg-[#fbf7f3] text-[#40332f] antialiased">
         <AuthProvider>
           {/* Sticky Navbar lives outside the main container */}
           <Navbar />

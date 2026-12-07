@@ -11,6 +11,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { HiOutlineMail, HiOutlineLockClosed } from "react-icons/hi";
 import { HiOutlineShoppingBag, HiSparkles } from "react-icons/hi2";
+import { storeConfig } from "@/lib/store-config";
 
 export const dynamic = "force-dynamic";
 
@@ -96,15 +97,15 @@ function LoginPageInner() {
                 <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
                   <Image
                     src="/store-logo.svg"
-                    alt="Ecommerce Store"
+                    alt={storeConfig.name}
                     fill
                     className="object-contain p-2"
                     priority
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">Ecommerce Store</p>
-                  <p className="text-xs text-slate-300">Bags & lifestyle store</p>
+                  <p className="text-sm font-semibold text-white">{storeConfig.name}</p>
+                  <p className="text-xs text-slate-300">{storeConfig.tagline}</p>
                 </div>
               </div>
 
@@ -123,15 +124,14 @@ function LoginPageInner() {
               </h1>
 
               <p className="mt-3 text-sm text-slate-300 max-w-md">
-                Track orders, manage delivery details, and reorder your favorite
-                bags in seconds.
+                View your orders, manage delivery details, and keep your routine favourites together.
               </p>
 
               <div className="mt-6 space-y-3 text-sm text-slate-300">
                 {[
-                  "Fast checkout with saved address & details.",
+                  "A simple checkout for your favourites.",
                   "Order history + delivery status updates.",
-                  "Friendly support (WhatsApp) for quick help.",
+                  "Contact the studio when you need help.",
                 ].map((t) => (
                   <div key={t} className="flex items-start gap-2">
                     <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-300" />
@@ -150,7 +150,7 @@ function LoginPageInner() {
               >
                 <div className="flex items-center gap-2 text-xs text-slate-300">
                   <HiSparkles className="h-4 w-4 text-emerald-200" />
-                  <span>Premium quality · Simple returns · Trusted delivery</span>
+                  <span>Skincare · Self-care · AJ Pureskin Studio</span>
                 </div>
                 <motion.div
                   className="pointer-events-none absolute -left-24 top-0 h-full w-40 rotate-12 bg-white/10 blur-xl"
@@ -182,14 +182,14 @@ function LoginPageInner() {
                   <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-slate-200 bg-white">
                     <Image
                       src="/store-logo.svg"
-                      alt="Ecommerce Store"
+                      alt={storeConfig.name}
                       fill
                       className="object-contain p-2"
                       priority
                     />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">Ecommerce Store</p>
+                    <p className="text-sm font-semibold text-slate-900">{storeConfig.name}</p>
                     <p className="text-xs text-slate-500">Log in</p>
                   </div>
                 </div>
@@ -276,7 +276,7 @@ function LoginPageInner() {
               </form>
 
               <p className="mt-4 text-[11px] sm:text-xs text-center text-slate-500">
-                Logging in means you agree to receive order updates from Ecommerce Store
+                Logging in means you agree to receive order updates from {storeConfig.name}
                 (no spam, only order info).
               </p>
 
