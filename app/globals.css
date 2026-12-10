@@ -6,7 +6,7 @@ body { overflow-wrap: break-word; }
 .store-content :where(.grid, .flex) > * { min-width: 0; }
 .store-content :where(input, select, textarea) { max-width: 100%; }
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid #047857;
+  outline: 2px solid #a83f79;
   outline-offset: 3px;
 }
 @media (max-width: 639px) {

@@ -10,13 +10,13 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
-    default: storeConfig.name,
-    template: "%s | AJ Pureskin Studio",
+    default: `${storeConfig.name} | ${storeConfig.tagline}`,
+    template: `%s | ${storeConfig.name}`,
   },
-  description: "Thoughtful skincare and everyday self-care from AJ Pureskin Studio.",
+  description: `Skincare, self-care, and beauty from ${storeConfig.name}.`,
   applicationName: storeConfig.name,
   keywords: [
-    "AJ Pureskin Studio",
+    storeConfig.name,
     "Skincare",
     "Self-care",
     "Beauty",
@@ -24,18 +24,18 @@ export const metadata: Metadata = {
   ],
   metadataBase: siteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   icons: {
-    icon: "/store-logo.svg",
-    shortcut: "/store-logo.svg",
+    icon: "/aj-pureskin-studio-logo.jpg",
+    shortcut: "/aj-pureskin-studio-logo.jpg",
   },
   openGraph: {
-    title: storeConfig.name,
+    title: `${storeConfig.name} | ${storeConfig.tagline}`,
     description: "Thoughtful skincare and everyday self-care.",
     type: "website",
     siteName: storeConfig.name,
   },
   twitter: {
     card: "summary",
-    title: storeConfig.name,
+    title: `${storeConfig.name} | ${storeConfig.tagline}`,
     description: "Thoughtful skincare and everyday self-care.",
   },
 };
@@ -47,11 +47,11 @@ export default function RootLayout({
 }) {
   const setupIssues = getSetupIssues();
   if (setupIssues.some((issue) => issue.key !== "database")) {
-    return <html lang="en"><body className="min-h-dvh bg-[#fbf7f3] antialiased">{children}</body></html>;
+    return <html lang="en"><body className="min-h-dvh bg-[#fff7fb] antialiased">{children}</body></html>;
   }
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col bg-[#fbf7f3] text-[#40332f] antialiased">
+      <body className="flex min-h-dvh flex-col bg-[#fff7fb] text-[#43283a] antialiased">
         <AuthProvider>
           {/* Sticky Navbar lives outside the main container */}
           <Navbar />

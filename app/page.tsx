@@ -17,11 +17,11 @@ export default async function HomePage() {
     return (
       <main className="space-y-8">
         <Hero />
-        <section className="rounded-[2rem] border border-[#eadbd2] bg-[#fffaf6] p-6 shadow-sm sm:p-9">
-          <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#a76655]">Welcome to the studio</p>
-          <h2 className="mt-3 max-w-2xl font-serif text-3xl leading-tight text-[#40332f] sm:text-4xl">Your skincare edit is taking shape.</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#76635c]">The storefront design is ready. The product collection and checkout will appear after the store database is connected and your products are added.</p>
-          <Link href="/setup" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#70483e] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#56382f]">Finish store setup</Link>
+        <section className="rounded-[2rem] border border-[#f1d9e5] bg-[#fffafd] p-6 shadow-sm sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#a83f79]">Welcome to the studio</p>
+          <h2 className="mt-3 max-w-2xl font-serif text-3xl leading-tight text-[#43283a] sm:text-4xl">Your skincare edit is taking shape.</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#806b7a]">The storefront design is ready. The product collection and checkout will appear after the store database is connected and your products are added.</p>
+          <Link href="/setup" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#a83f79] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#872e62]">Finish store setup</Link>
         </section>
       </main>
     );
@@ -64,93 +64,93 @@ export default async function HomePage() {
       {/* HOW IT WORKS */}
       <section
         id="how-it-works"
-        className="rounded-3xl border border-slate-200/70 bg-white/70 p-5 shadow-sm backdrop-blur sm:p-6"
+        className="rounded-3xl border border-[#f1d9e5] bg-[#fffafd]/90 p-5 shadow-sm backdrop-blur sm:p-6"
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-xs font-semibold uppercase text-emerald-700">
+            <p className="text-xs font-semibold uppercase text-[#a83f79]">
               A calm, simple way to shop
             </p>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+            <h2 className="text-lg sm:text-xl font-bold text-[#43283a]">
               From discovery to delivery
             </h2>
           </div>
-          <p className="max-w-sm text-xs sm:text-sm text-slate-500">
+          <p className="max-w-sm text-xs sm:text-sm text-[#806b7a]">
             Clear product details, an easy checkout, and order updates from the studio.
           </p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
           {/* Step 1 */}
-          <div className="group rounded-2xl border border-slate-200/70 bg-white/60 p-4 sm:p-5 shadow-sm backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md">
+          <div className="group rounded-2xl border border-[#f1d9e5] bg-white/75 p-4 sm:p-5 shadow-sm backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[#e5b8ce] hover:shadow-md">
             <div className="mb-2 flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 text-lg">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fbeaf2] text-[#a83f79] text-lg">
                 <FaSearch />
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase text-emerald-700">
+                <p className="text-[11px] font-semibold uppercase text-[#a83f79]">
                   1 · Explore the collection
                 </p>
-                <h3 className="text-sm font-semibold text-slate-900">
+                <h3 className="text-sm font-semibold text-[#43283a]">
                   Find your everyday favourites
                 </h3>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-[#705c6b]">
               Browse skincare and self-care products, with the details you need to choose what suits your routine.
             </p>
           </div>
 
           {/* Step 2 */}
-          <div className="group rounded-2xl border border-slate-200/70 bg-white/60 p-4 sm:p-5 shadow-sm backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md">
+          <div className="group rounded-2xl border border-[#f1d9e5] bg-white/75 p-4 sm:p-5 shadow-sm backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[#e5b8ce] hover:shadow-md">
             <div className="mb-2 flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 text-lg">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fbeaf2] text-[#a83f79] text-lg">
                 <FaBoxOpen />
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase text-emerald-700">
+                <p className="text-[11px] font-semibold uppercase text-[#a83f79]">
                   2 · Order & payment
                 </p>
-                <h3 className="text-sm font-semibold text-slate-900">
+                <h3 className="text-sm font-semibold text-[#43283a]">
                   Choose how to pay
                 </h3>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-[#705c6b]">
               Add your favourites to the bag, share your delivery details, and choose from the payment options shown at checkout.
             </p>
           </div>
 
           {/* Step 3 */}
-          <div className="group rounded-2xl border border-slate-200/70 bg-white/60 p-4 sm:p-5 shadow-sm backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md">
+          <div className="group rounded-2xl border border-[#f1d9e5] bg-white/75 p-4 sm:p-5 shadow-sm backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[#e5b8ce] hover:shadow-md">
             <div className="mb-2 flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 text-lg">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fbeaf2] text-[#a83f79] text-lg">
                 <FaTruck />
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase text-emerald-700">
+                <p className="text-[11px] font-semibold uppercase text-[#a83f79]">
                   3 · Delivery & support
                 </p>
-                <h3 className="text-sm font-semibold text-slate-900">
+                <h3 className="text-sm font-semibold text-[#43283a]">
                   Here when you need us
                 </h3>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-[#705c6b]">
               Need help with a product or order? Reach the studio through the contact page.
             </p>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/60 pt-3">
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
-            <MdOutlinePayment className="h-4 w-4 text-emerald-700" />
-            <span>Cash on Delivery available across Pakistan.</span>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#f1d9e5] pt-3">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-[#705c6b]">
+            <MdOutlinePayment className="h-4 w-4 text-[#a83f79]" />
+            <span>Cash on Delivery is available across Pakistan, with EasyPaisa at checkout.</span>
           </div>
 
           <Link
             href="/products"
-            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white/60 px-4 py-1.5 text-xs sm:text-sm font-medium text-slate-900 shadow-sm backdrop-blur transition-all duration-150 hover:bg-white hover:shadow-md active:scale-[0.98]"
+            className="inline-flex items-center gap-1 rounded-full border border-[#f0d8e4] bg-white/80 px-4 py-1.5 text-xs sm:text-sm font-medium text-[#593c50] shadow-sm backdrop-blur transition-all duration-150 hover:bg-[#fff5fa] hover:shadow-md active:scale-[0.98]"
           >
             <HiSparkles className="h-4 w-4" />
             <span>Start browsing products</span>
@@ -162,14 +162,14 @@ export default async function HomePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 text-lg">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#fbeaf2] text-[#a83f79] text-lg">
               <HiSparkles />
             </span>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+              <h2 className="text-lg sm:text-xl font-bold text-[#43283a]">
                 Featured products
               </h2>
-              <p className="text-[11px] sm:text-xs text-slate-500">
+              <p className="text-[11px] sm:text-xs text-[#806b7a]">
                 Hand-picked items we recommend starting with.
               </p>
             </div>
@@ -177,14 +177,14 @@ export default async function HomePage() {
 
           <Link
             href="/products"
-            className="text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-900 hover:underline"
+            className="text-xs sm:text-sm font-medium text-[#7a526d] hover:text-[#a83f79] hover:underline"
           >
             View all products
           </Link>
         </div>
 
         {featuredPlain.length === 0 ? (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[#806b7a]">
               Our first featured products will appear here soon.
           </p>
         ) : (
@@ -200,23 +200,23 @@ export default async function HomePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+            <h2 className="text-lg sm:text-xl font-bold text-[#43283a]">
               Latest arrivals
             </h2>
-            <p className="text-[11px] sm:text-xs text-slate-500">
+            <p className="text-[11px] sm:text-xs text-[#806b7a]">
               Recently added products - see what&apos;s new in the store.
             </p>
           </div>
           <Link
             href="/products"
-            className="text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-900 hover:underline"
+            className="text-xs sm:text-sm font-medium text-[#7a526d] hover:text-[#a83f79] hover:underline"
           >
             Browse full catalog
           </Link>
         </div>
 
         {latestPlain.length === 0 ? (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[#806b7a]">
                 New arrivals will appear here as the collection grows.
           </p>
         ) : (
